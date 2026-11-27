@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit;
 
 import javax.annotation.PostConstruct;
 
-import org.apache.commons.lang.StringUtils;
+import org.springframework.util.StringUtils;
 import org.onebusaway.container.refresh.RefreshService;
 import org.onebusaway.nyc.util.configuration.ConfigurationService;
 import org.slf4j.Logger;
@@ -179,17 +179,17 @@ public class ConfigurationServiceImpl implements ConfigurationService {
 	@Override
 	public void setConfigurationValue(String component, String configurationItemKey, String value) 
 			throws Exception {
-		if(StringUtils.isBlank(value) || value.equals("null")) {
+		if(!StringUtils.hasText(value) || value.equals("null")) {
 			throw new Exception("Configuration values cannot be null (or 'null' as a string!).");
 		}
 
-		if(StringUtils.isBlank(configurationItemKey)) {
+		if(!StringUtils.hasText(configurationItemKey)) {
 			throw new Exception("Configuration item key cannot be null.");
 		}
 
 		String currentValue = _configurationKeyToValueMap.get(configurationItemKey);
 
-		if(StringUtils.isNotBlank(currentValue) && currentValue.equals(value)) {
+		if(StringUtils.hasText(currentValue) && currentValue.equals(value)) {
 			return;
 		}
 

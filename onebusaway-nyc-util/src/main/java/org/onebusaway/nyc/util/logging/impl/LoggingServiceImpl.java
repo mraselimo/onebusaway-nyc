@@ -16,7 +16,7 @@
 
 package org.onebusaway.nyc.util.logging.impl;
 
-import org.apache.commons.lang.StringUtils;
+import org.springframework.util.StringUtils;
 import org.apache.logging.log4j.Level;
 import org.onebusaway.nyc.util.impl.tdm.TransitDataManagerApiLibrary;
 import org.onebusaway.nyc.util.logging.LoggingService;
@@ -39,7 +39,7 @@ public class LoggingServiceImpl implements LoggingService {
 	public String log(String component, Level priority, String message) {
 		log.info("Starting to log message : {}", message );
 		
-		if(StringUtils.isBlank(message)) {
+		if(!StringUtils.hasText(message)) {
 			throw new IllegalArgumentException("Message to log cannot be blank");
 		}
 		

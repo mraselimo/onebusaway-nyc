@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.lang.StringUtils;
+import org.springframework.util.StringUtils;
 import org.onebusaway.nyc.util.impl.RestApiLibrary;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -65,7 +65,7 @@ public class TransitDataManagerApiLibrary {
 
     _log.info("TDM hostname = " + _tdmHostname);
 
-    if (!StringUtils.isBlank(_tdmHostname)) {
+    if (StringUtils.hasText(_tdmHostname)) {
       _restApiLibrary = new RestApiLibrary(_tdmHostname, _tdmPort, _apiEndpointPath);
       if(connectionTimeout != null) {
         _restApiLibrary.setConnectionTimeout(connectionTimeout);

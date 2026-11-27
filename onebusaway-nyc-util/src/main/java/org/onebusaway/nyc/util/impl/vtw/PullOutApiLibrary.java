@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.lang.StringUtils;
+import org.springframework.util.StringUtils;
 import org.onebusaway.nyc.util.impl.RestApiLibrary;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -54,7 +54,7 @@ public class PullOutApiLibrary {
     	  _vehiclePipoPort = port;
       }
 
-      if (StringUtils.isNotEmpty(path)) {
+      if (StringUtils.hasLength(path)) {
         _apiEndpointPath = path;
       }
       
@@ -64,7 +64,7 @@ public class PullOutApiLibrary {
 
       _log.info("Vehicle Pipo API hostname = " + _vehiclePipoHostname);
 
-      if (!StringUtils.isBlank(_vehiclePipoHostname))
+      if (StringUtils.hasText(_vehiclePipoHostname))
         _restApiLibrary = new RestApiLibrary(_vehiclePipoHostname, _vehiclePipoPort, _apiEndpointPath);
       else
         _log.warn("No TDM URL given!");
